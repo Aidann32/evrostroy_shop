@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static prices %}
 
 
 {% block title %}{% if query %}Поиск: {{ query }} — Еврострой{% elif category.meta_title %}{{ category.meta_title }}{% elif category %}{{ category.name }} в Актобе — купить в Еврострой{% else %}Каталог строительных и отделочных материалов в Актобе — Еврострой{% endif %}{% endblock %}
@@ -92,7 +92,7 @@
                                                             </div>
                                                             <h6>{{ product.brand }}</h6>
                                                             <p>{{ product.description }}</p>
-                                                            <h4 class="price">{{ product.price }} ₸</h4>
+                                                            <h4 class="price">{{ product.price|price }} ₸</h4>
 
                                                         </div>
                                                     </div>

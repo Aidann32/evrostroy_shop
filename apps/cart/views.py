@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.http import JsonResponse
 from apps.catalog.models import Product
+from apps.catalog.templatetags.prices import price
 from .cart import Cart
 
 
@@ -19,7 +20,7 @@ def cart_add(request, product_id):
             'success': True,
             'cart_html': html,
             'cart_length': len(cart),
-            'cart_total': str(cart.get_total_price()),
+            'cart_total': price(cart.get_total_price()),
             'product_name': product.name,
             'product_image': product.image.url if product.image else '',
         })
@@ -54,7 +55,7 @@ def cart_update(request, product_id):
             'success': True,
             'cart_html': html,
             'cart_length': len(cart),
-            'cart_total': str(cart.get_total_price()),
+            'cart_total': price(cart.get_total_price()),
         })
 
     return redirect(request.META.get('HTTP_REFERER', '/'))
@@ -72,7 +73,7 @@ def cart_remove(request, product_id):
             'success': True,
             'cart_html': html,
             'cart_length': len(cart),
-            'cart_total': str(cart.get_total_price()),
+            'cart_total': price(cart.get_total_price()),
         })
 
     return redirect(request.META.get('HTTP_REFERER', '/'))

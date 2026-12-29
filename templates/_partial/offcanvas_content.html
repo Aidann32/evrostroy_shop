@@ -1,4 +1,4 @@
-{% load static %}
+{% load static prices %}
 
 {% if cart %}
     <div class="sidebar-title">
@@ -24,7 +24,7 @@
                         </a>
 
                         <h4 class="quantity">
-                            <span class="item-price-line">{{ item.quantity }} × {{ item.price }} ₸</span>
+                            <span class="item-price-line">{{ item.quantity }} × {{ item.price|price }} ₸</span>
                         </h4>
 
                         <div class="qty-box">
@@ -59,7 +59,7 @@
         <ul class="cart_total">
             <li>
                 <div class="total">
-                    <h5>Итого: <span id="cart-total-price">{{ cart.get_total_price }} ₸</span></h5>
+                    <h5>Итого: <span id="cart-total-price">{{ cart.get_total_price|price }} ₸</span></h5>
                 </div>
             </li>
            <li>

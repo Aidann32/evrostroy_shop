@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% load static l10n %}
+{% load static l10n prices %}
 
 {% block title %}{% if product.meta_title %}{{ product.meta_title }}{% else %}{{ product.name }} — купить в Актобе | Еврострой{% endif %}{% endblock %}
 
-{% block meta_description %}{% if product.meta_description %}{{ product.meta_description }}{% else %}{{ product.name }}{% if product.brand %} ({{ product.brand }}){% endif %} — цена {{ product.price|floatformat:"0g" }} ₸. Купить в Актобе в магазине Еврострой, ул. Кунаева, 165. Заказ на сайте и в WhatsApp.{% endif %}{% endblock %}
+{% block meta_description %}{% if product.meta_description %}{{ product.meta_description }}{% else %}{{ product.name }}{% if product.brand %} ({{ product.brand }}){% endif %} — цена {{ product.price|price }} ₸. Купить в Актобе в магазине Еврострой, ул. Кунаева, 165. Заказ на сайте и в WhatsApp.{% endif %}{% endblock %}
 
 {% block og_type %}product{% endblock %}
 {% block og_title %}{{ product.name }} — Еврострой{% endblock %}
@@ -97,7 +97,7 @@
                     <div class="product-page-details sticky-details">
                         <h2 class="main-title">{{ product.name }}</h2>
                         <div class="price-text">
-                            <h3><span class="fw-normal">ЦЕНА:</span> ₸ {{ product.price }}
+                            <h3><span class="fw-normal">ЦЕНА:</span> ₸ {{ product.price|price }}
                             </h3>
                             <span>{{ product.brand }}</span>
                         </div>
