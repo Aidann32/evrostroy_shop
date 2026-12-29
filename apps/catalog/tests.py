@@ -18,7 +18,7 @@ class ProductPaginationTests(TestCase):
         for url in (reverse('product_list'), self.category.get_absolute_url()):
             with self.subTest(url=url):
                 pages = [list(self.client.get(url, {'page': n}).context['products']) for n in (1, 2, 3)]
-                self.assertEqual([len(p) for p in pages], [10, 10, 5])
+                self.assertEqual([len(p) for p in pages], [9, 9, 7])
                 self.assertEqual(len({p.pk for page in pages for p in page}), 25)
 
     def test_invalid_page_does_not_fail(self):

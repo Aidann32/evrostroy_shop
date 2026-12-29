@@ -6,7 +6,7 @@ from urllib.parse import quote
 
 from .models import Product, Category
 
-PRODUCTS_PER_PAGE = 10
+PRODUCTS_PER_PAGE = 9
 
 
 def paginate_products(request, products):
