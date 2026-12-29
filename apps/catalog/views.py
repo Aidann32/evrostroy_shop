@@ -1,9 +1,19 @@
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import render, get_object_or_404
 
 from urllib.parse import quote
 
 from .models import Product, Category
+
+PRODUCTS_PER_PAGE = 10
+
+
+def paginate_products(request, products):
+    # pk в сортировке — чтобы товары с одинаковой датой не прыгали между страницами
+    products = products.select_related('brand').order_by('-created_at', '-pk')
+    return Paginator(products, PRODUCTS_PER_PAGE).get_page(request.GET.get('page'))
+
 
 def product_list(request):
     query = request.GET.get('q', '').strip()
@@ -15,7 +25,7 @@ def product_list(request):
         )
 
     return render(request, 'catalog/category_products.html', {
-        'products': products,
+        'products': paginate_products(request, products),
         'query': query,
     })
 
@@ -24,7 +34,7 @@ def category_products(request, slug):
     products = Product.objects.filter(category=category, is_active=True)
     return render(request, 'catalog/category_products.html', {
         'category': category,
-        'products': products,
+        'products': paginate_products(request, products),
     })
 
 def product_page(request, slug):

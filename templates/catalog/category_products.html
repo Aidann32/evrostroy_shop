@@ -2,7 +2,9 @@
 {% load static prices %}
 
 
-{% block title %}{% if query %}Поиск: {{ query }} — Еврострой{% elif category.meta_title %}{{ category.meta_title }}{% elif category %}{{ category.name }} в Актобе — купить в Еврострой{% else %}Каталог строительных и отделочных материалов в Актобе — Еврострой{% endif %}{% endblock %}
+{% block title %}{% if query %}Поиск: {{ query }} — Еврострой{% elif category.meta_title %}{{ category.meta_title }}{% elif category %}{{ category.name }} в Актобе — купить в Еврострой{% else %}Каталог строительных и отделочных материалов в Актобе — Еврострой{% endif %}{% if products.number > 1 %} — страница {{ products.number }}{% endif %}{% endblock %}
+
+{% block canonical %}{{ site_url }}{{ request.path }}{% if products.number > 1 %}?page={{ products.number }}{% endif %}{% endblock %}
 
 {% block meta_description %}{% if category.meta_description %}{{ category.meta_description }}{% elif category %}{{ category.name }} в Актобе по выгодным ценам в магазине Еврострой, ул. Кунаева, 165. Оформите заказ на сайте или в WhatsApp.{% else %}Каталог строительных и отделочных материалов в Актобе: двери, обои, краски, плитка. Цены и заказ на сайте и в WhatsApp.{% endif %}{% endblock %}
 
@@ -31,7 +33,7 @@
     {% if query %}
       <div class="search-result-header mb-4 text-center">
         <h1 class="h3">Результаты поиска по запросу: «{{ query }}»</h1>
-        <p>Найдено товаров: {{ products|length }}</p>
+        <p>Найдено товаров: {{ products.paginator.count }}</p>
       </div>
     {% else %}
          <div class="breadcrumb-section">
@@ -108,6 +110,7 @@
                                         {% endfor %}
                                     </div>
                                 </div>
+                                {% include '_partial/pagination.html' with page_obj=products %}
                             </div>
                         </div>
                     </div>
@@ -115,7 +118,7 @@
             </div>
         </div>
     </section>
-    {% if category.description and not query %}
+    {% if category.description and not query and products.number == 1 %}
     <section class="section-b-space pt-0">
         <div class="container">
             <div class="category-description">{{ category.description|linebreaks }}</div>
